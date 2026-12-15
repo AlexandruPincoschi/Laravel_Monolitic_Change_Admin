@@ -19,6 +19,12 @@ class AdminUsersController extends Controller
         return view('admin.users.edit-add');
     }
 
+    public function show($id)
+    {
+        $user = User::with(['peticiones', 'firmas'])->findOrFail($id);
+        return view('admin.users.show', compact('user'));
+    }
+
     public function store(Request $request)
     {
         $datos = $request->validate([

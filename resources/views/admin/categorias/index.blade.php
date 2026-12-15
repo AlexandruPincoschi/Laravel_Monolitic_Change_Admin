@@ -24,6 +24,7 @@
                         <td>{{ $c->nombre }}</td>
                         <td>{{ $c->peticiones_count }}</td>
                         <td class="text-end text-nowrap">
+                            <a href="{{ route('admin.categorias.show', $c->id) }}" class="btn cc-btn-outline btn-sm">Ver</a>
                             <a href="{{ route('admin.categorias.edit', $c->id) }}" class="btn btn-danger btn-sm">Update</a>
                             <form method="post" action="{{ route('admin.categorias.delete', $c->id) }}" class="d-inline">
                                 @csrf @method('DELETE')

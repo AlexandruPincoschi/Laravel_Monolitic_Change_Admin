@@ -77,6 +77,7 @@ Route::middleware('admin')->controller(\App\Http\Controllers\Admin\AdminCategori
     Route::get('admin/categorias/index', 'index')->name('admin.categorias.index');
     Route::get('admin/categoria/add', 'create')->name('admin.categorias.create');
     Route::get('admin/categorias/edit/{id}', 'edit')->name('admin.categorias.edit');
+    Route::get('admin/categorias/{id}', 'show')->name('admin.categorias.show');
     Route::post('admin/categorias', 'store')->name('admin.categorias.store');
     Route::put('admin/categorias/{id}', 'update')->name('admin.categorias.update');
     Route::delete('admin/categorias/{id}', 'delete')->name('admin.categorias.delete');
@@ -86,6 +87,7 @@ Route::middleware('admin')->controller(\App\Http\Controllers\Admin\AdminUsersCon
     Route::get('admin/users/index', 'index')->name('admin.users.index');
     Route::get('admin/users/edit/{id}', 'edit')->name('admin.users.edit');
     Route::get('admin/users/add', 'create')->name('admin.users.create');
+    Route::get('admin/users/{id}', 'show')->name('admin.users.show');
     Route::post('admin/users', 'store')->name('admin.users.store');
     Route::put('admin/users/{id}', 'update')->name('admin.users.update');
     Route::delete('admin/users/{id}', 'delete')->name('admin.users.delete');

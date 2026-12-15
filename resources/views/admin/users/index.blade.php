@@ -20,6 +20,7 @@
                         <td>{{ $u->peticiones_count }}</td>
                         <td>{{ $u->firmas_count }}</td>
                         <td class="text-end text-nowrap">
+                            <a href="{{ route('admin.users.show', $u->id) }}" class="btn cc-btn-outline btn-sm">Ver</a>
                             <a href="{{ route('admin.users.edit', $u->id) }}" class="btn btn-danger btn-sm">Update</a>
                             <form method="post" action="{{ route('admin.users.delete', $u->id) }}" class="d-inline">
                                 @csrf @method('DELETE')

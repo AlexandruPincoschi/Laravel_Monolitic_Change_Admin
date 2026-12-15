@@ -19,6 +19,12 @@ class AdminCategoriasController extends Controller
         return view('admin.categorias.edit-add');
     }
 
+    public function show($id)
+    {
+        $categoria = Categoria::with('peticiones')->findOrFail($id);
+        return view('admin.categorias.show', compact('categoria'));
+    }
+
     public function edit($id)
     {
         $categoria = Categoria::findOrFail($id);
