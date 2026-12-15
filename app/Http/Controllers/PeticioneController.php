@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Auth\Access\AuthorizationException;
 
 class PeticioneController extends Controller
 {
@@ -141,10 +142,7 @@ class PeticioneController extends Controller
 
         try {
             $peticion = Peticione::with('files')->findOrFail($id);
-            if ((int) $peticion->user_id !== (int) Auth::id()) {
-                return redirect()->route('peticiones.mine')
-                    ->withError('No puedes editar una petición que no es tuya');
-            }
+            $this->authorize('update', $peticion);
 
             $peticion->fill($request->only('titulo', 'descripcion', 'destinatario'));
             $peticion->categoria()->associate(Categoria::findOrFail($request->input('categoria_id')));
@@ -160,6 +158,10 @@ class PeticioneController extends Controller
                     return back()->withError('Error subiendo la nueva imagen')->withInput();
                 }
             }
+
+        } catch (AuthorizationException $exception) {
+            return redirect()->route('peticiones.mine')
+                ->withError('No tienes permiso para realizar esta acción sobre esa petición');
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage())->withInput();
         }
@@ -172,10 +174,7 @@ class PeticioneController extends Controller
         try {
             $peticion = Peticione::with('files')->findOrFail($id);
 
-            if ((int) $peticion->user_id !== (int) Auth::id()) {
-                return redirect()->route('peticiones.mine')
-                    ->withError('No puedes eliminar una petición que no es tuya');
-            }
+            $this->authorize('delete', $peticion);
             if ($peticion->firmantes > 0 || $peticion->firmas()->exists()) {
                 return back()->withError('No se puede eliminar una petición que ya tiene firmas');
             }
@@ -184,6 +183,9 @@ class PeticioneController extends Controller
                 Storage::disk('public')->delete($file->file_path);
             }
             $peticion->delete(); // los registros de files se borran en cascada
+        } catch (AuthorizationException $exception) {
+            return redirect()->route('peticiones.mine')
+                ->withError('No tienes permiso para realizar esta acción sobre esa petición');
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage());
         }
@@ -233,11 +235,11 @@ class PeticioneController extends Controller
     {
         try {
             $peticion = Peticione::with('files')->findOrFail($id);
-            if ((int) $peticion->user_id !== (int) Auth::id()) {
-                return redirect()->route('peticiones.mine')
-                    ->withError('No puedes editar una petición que no es tuya');
-            }
+            $this->authorize('update', $peticion);
             $categorias = Categoria::all();
+        } catch (AuthorizationException $exception) {
+            return redirect()->route('peticiones.mine')
+                ->withError('No tienes permiso para realizar esta acción sobre esa petición');
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage());
         }
